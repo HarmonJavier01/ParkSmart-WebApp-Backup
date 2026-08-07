@@ -16,11 +16,11 @@ const userSchema = new mongoose.Schema({
   },
   phone: {
     type: String,
-    required: false
+    required: [true, 'Phone number is required']
   },
   password: { 
     type: String, 
-    required: false,
+    required: [true, 'Password is required'],
     select: false
   },
   role: {
@@ -55,7 +55,6 @@ const userSchema = new mongoose.Schema({
 // Hash password before saving
 userSchema.pre('save', async function (next) {
   if (!this.isModified('password')) return next();
-  if (!this.password) return next();
   this.password = await bcrypt.hash(this.password, 12);
   next();
 });

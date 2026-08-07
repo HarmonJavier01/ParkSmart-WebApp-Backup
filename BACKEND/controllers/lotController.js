@@ -10,11 +10,9 @@ export const getLots = async (req, res, next) => {
           lotId: lot._id,
           status: 'available'
         });
-        const slotTypes = await Slot.distinct('type', { lotId: lot._id });
         return {
           ...lot.toObject(),
-          availableSlots: availableCount,
-          slotTypes: slotTypes
+          availableSlots: availableCount
         };
       })
     );
@@ -107,4 +105,64 @@ export const deleteLot = async (req, res, next) => {
     next(error);
   }
 };
+
+export const uploadLotImage = async (req, res, next) => {
+  try {
+    const { imageBase64 } = req.body;
+    if (!imageBase64) {
+      return res.status(400).json({ message: 'No image data provided' });
+    }
+    if (!imageBase64.startsWith('data:image/')) {
+      return res.status(400).json({ message: 'Invalid image format' });
+    }
+    const lot = await ParkingLot.findByIdAndUpdate(
+      req.params.id,
+      { imageUrl: imageBase64 },
+      { new: true }
+    );
+    if (!lot) {
+      return res.status(404).json({ message: 'Parking lot not found' });
+    }
+    res.json({ message: 'Image uploaded successfully', imageUrl: lot.imageUrl });
+  } catch (error) {
+    next(error);
+  }
+};
+
+// Add one image to the images[] array
+export const addLotImage = async (req, res, next) => {
+  try {
+    const { imageBase64 } = req.body;
+    if (!imageBase64 || !imageBase64.startsWith('data:image/')) {
+      return res.status(400).json({ message: 'Invalid image data' });
+    }
+    const lot = await ParkingLot.findByIdAndUpdate(
+      req.params.id,
+      { $push: { images: imageBase64 } },
+      { new: true }
+    );
+    if (!lot) return res.status(404).json({ message: 'Parking lot not found' });
+    res.json({ message: 'Image added', images: lot.images });
+  } catch (error) {
+    next(error);
+  }
+};
+
+// Remove image by index from the images[] array
+export const removeLotImage = async (req, res, next) => {
+  try {
+    const { index } = req.body;
+    const lot = await ParkingLot.findById(req.params.id);
+    if (!lot) return res.status(404).json({ message: 'Parking lot not found' });
+    if (index < 0 || index >= lot.images.length) {
+      return res.status(400).json({ message: 'Invalid image index' });
+    }
+    lot.images.splice(index, 1);
+    await lot.save();
+    res.json({ message: 'Image removed', images: lot.images });
+  } catch (error) {
+    next(error);
+  }
+};
+
 

@@ -1,58 +1,14 @@
 [
   {
-    "_id": "6648a1b2c3d4e5f6a7b8c9d0",
-    "name": "Manaoag Church Lot",
-    "address": "Rizal Street, Manaoag, Pangasinan",
-    "lat": 15.9766,
-    "lng": 120.4869,
-    "totalSlots": 10,
-    "ratePerHour": 20,
-    "operatingHours": { "open": "05:00", "close": "21:00" },
-    "isActive": true,
-    "imageUrl": "/images/church_lot.png",
-    "images": [
-      "/images/church_lot.png"
-    ],
-    "rating": 5.0,
-    "ratingCount": 0
-  },
-  {
-    "_id": "6648a1b2c3d4e5f6a7b8c9d1",
-    "name": "Manaoag Public Market Lot",
-    "address": "Market Road, Manaoag, Pangasinan",
-    "lat": 15.978,
-    "lng": 120.4885,
-    "totalSlots": 10,
-    "ratePerHour": 15,
-    "operatingHours": { "open": "06:00", "close": "19:00" },
-    "isActive": true,
-    "imageUrl": "/images/market_lot.png",
-    "images": [
-      "/images/market_lot.png"
-    ],
-    "rating": 5.0,
-    "ratingCount": 0
-  },
-  {
     "_id": "6648a1b2c3d4e5f6a7b8c9d2",
-    "name": "LCC Pay Parking",
+    "name": "Los Caballeros Club Parking",
     "address": "Milo St, Manaoag, Pangasinan (Nearby Church)",
-    "lat": 15.9758,
-    "lng": 120.4865,
+    "lat": 16.044974454285487,
+    "lng": 120.49118634917289,
     "totalSlots": 10,
     "ratePerHour": 25,
     "operatingHours": { "open": "05:00", "close": "22:00" },
     "isActive": true,
-    "imageUrl": "/images/IMG20260604134124.jpg",
-    "images": [
-      "/images/IMG20260604134124.jpg",
-      "/images/IMG20260604134315.jpg",
-      "/images/IMG20260604134341.jpg",
-      "/images/IMG20260604134345.jpg",
-      "/images/IMG20260604134348.jpg",
-      "/images/IMG20260604134353.jpg"
-    ],
-    "rating": 5.0,
-    "ratingCount": 2
+    "imageUrl": ""
   }
 ]

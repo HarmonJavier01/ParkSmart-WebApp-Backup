@@ -1,6 +1,5 @@
 import { getIO } from '../config/socket.js';
 import registerSlotEvents from './slotEvents.js';
-import registerReservationEvents from './reservationEvents.js';
 
 export const registerSocketEvents = () => {
   const io = getIO();
@@ -9,7 +8,6 @@ export const registerSocketEvents = () => {
     console.log(`Socket connected: ${socket.id}`);
 
     registerSlotEvents(socket);
-    registerReservationEvents(socket);
 
     socket.on('disconnect', () => {
       console.log(`Socket disconnected: ${socket.id}`);

@@ -18,7 +18,7 @@ const sensorLogSchema = new mongoose.Schema({
   },
   status: {
     type: String,
-    enum: ['available', 'occupied'],
+    enum: ['available', 'occupied', 'error'],
     required: [true, 'Status is required']
   },
   distanceCm: {
@@ -32,6 +32,14 @@ const sensorLogSchema = new mongoose.Schema({
   isAnomaly: {
     type: Boolean,
     default: false
+  },
+  errorCode: {
+    type: String,
+    default: null
+  },
+  errorType: {
+    type: String,
+    default: null
   }
 }, {
   timestamps: true
